@@ -39,6 +39,36 @@
   .pill { display: inline-block; background: #1e293b; border: 1px solid #334155;
           border-radius: 999px; padding: 2px 10px; font-size: .75rem; color: #cbd5e1;
           margin: 2px 4px 2px 0; }
+  .btn { font: inherit; font-size: .82rem; font-weight: 650; padding: 6px 12px;
+         border-radius: 8px; border: 1px solid #334155; background: #1e293b;
+         color: #e8ecf3; cursor: pointer; white-space: nowrap; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn-add { background: #0c4a6e; border-color: #0369a1; color: #bae6fd; }
+  .btn-picked { background: #14532d; border-color: #15803d; color: #bbf7d0; }
+  .btn-off { background: #1e293b; color: #7d8aa0; }
+  .btn-remove { background: transparent; border-color: #7f1d1d; color: #f87171;
+                padding: 4px 9px; }
+  .btn-clear { background: transparent; border-color: #7f1d1d; color: #fca5a5;
+               margin-top: 10px; }
+  .btn-more { margin-top: 10px; }
+  .meter-row { font-size: .9rem; color: #9aa7bd; margin-bottom: 6px; }
+  .meter-row b { color: #e8ecf3; }
+  .meter { height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+  .meter-fill { height: 100%; background: #38bdf8; border-radius: 999px;
+                transition: width .2s; }
+  .meter-fill.over { background: #f87171; }
+  .warn { color: #fbbf24 !important; }
+  .team-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+                  margin-bottom: 10px; }
+  .team-summary > div { background: #0b0e14; border: 1px solid #1f2a3d;
+                        border-radius: 10px; padding: 10px 8px; text-align: center; }
+  .team-summary .big { display: block; font-size: 1.25rem; font-weight: 800;
+                       color: #7dd3fc; }
+  .team-summary .lbl { font-size: .7rem; color: #7d8aa0; text-transform: uppercase;
+                       letter-spacing: .04em; }
+  input[type="search"] { width: 100%; font: inherit; font-size: .9rem; padding: 8px 10px;
+    margin: 10px 0 4px; border-radius: 8px; border: 1px solid #334155;
+    background: #0b0e14; color: #e8ecf3; }
   footer { max-width: 960px; margin: 0 auto; padding: 0 16px 28px;
            color: #6b7a90; font-size: .8rem; }
   @media (max-width: 640px) {
@@ -59,13 +89,29 @@
 </header>
 <main>
   <div class="card">
-    <h2>📋 How it works <span class="pill">Phase 1 — leaderboard</span></h2>
+    <h2>📋 How it works <span class="pill">Phase 2 — draft + seasons</span></h2>
     <p>Every subnet is an athlete. <b>Emission share</b> is its scoring power,
        <b>dTAO price</b> is its salary, and <b>validator health</b> is its fitness.
        Each week your 5-subnet team scores on emission momentum, price movement
-       and validator health. Draft, seasons and AI commentary arrive in Phase 2.</p>
-    <p><span class="pill">Draft 5 subnets</span><span class="pill">Salary cap</span>
+       and validator health. Draft below — your team is saved on this device.
+       AI commentary from Nineteen (subnet 19) arrives in Phase 3.</p>
+    <p><span class="pill">Draft 5 subnets</span><span class="pill">Salary cap 0.10 TAO</span>
        <span class="pill">Weekly seasons</span><span class="pill">Live on-chain data</span></p>
+  </div>
+
+  <div class="card">
+    <h2>⭐ My team</h2>
+    <div id="team"><p class="loading">Loading…</p></div>
+  </div>
+
+  <div class="card">
+    <h2>📝 Draft — pick 5 under the cap</h2>
+    <div id="draft"><p class="loading">Loading…</p></div>
+  </div>
+
+  <div class="card">
+    <h2>📅 Seasons</h2>
+    <div id="seasons"><p class="loading">Loading…</p></div>
   </div>
 
   <div class="card">
@@ -79,6 +125,7 @@
   <code>python3 fetch_subnets.py</code> to refresh. TAO Fantasy is a
   HackQuest 2026 Bittensor Global Hackathon entry (Track 3).
 </footer>
+<script src="game.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
