@@ -4,8 +4,10 @@
 
 You draft 5 subnets under a salary cap. Your team scores every week on live
 on-chain numbers — emission growth, dTAO price movement and validator health.
-Top team at the end of the season takes the pot. Later phases add AI
-commentary from Nineteen (subnet 19) and weekly seasons with a leaderboard.
+Top team at the end of the season takes the pot. Phase 2 added the draft and
+weekly seasons. AI commentary from Nineteen (subnet 19) is planned for
+Phase 3 — it needs a free Nineteen API key (email sign-up at nineteen.ai),
+which is still pending.
 
 Built for the **2026 Bittensor Global Hackathon** (HackQuest, Track 3: Build
 with Subnets). Deadline 12 Jan 2027.
@@ -47,13 +49,41 @@ python3 -m http.server 8000
 That's it — no build step, no backend, no keys. The page reads
 `data/subnets.json` and renders the leaderboard.
 
+## The draft
+
+Pick exactly 5 subnets under the **0.10 TAO salary cap** (salary = dTAO
+price). The page shows a running salary total, blocks picks that would bust
+the cap, and saves your team in `localStorage` so it survives reloads. The
+team view shows each subnet's weekly score contribution, the team total, and
+where the team's average score would rank on the leaderboard. One quirk the
+cap creates on purpose: the #1 subnet (lium.io, 0.1067 TAO) costs more than
+the whole cap, so nobody can draft it — value picks win leagues.
+
+## Seasons
+
+A season is 4 weekly rounds. Every Monday 00:00 UTC:
+
+```bash
+python3 fetch_subnets.py      # fresh numbers
+python3 snapshot_season.py    # freeze the week into data/seasons/YYYY-MM-DD.json
+```
+
+The script numbers rounds in order (1st snapshot = season 1 week 1) and
+maintains `data/seasons/index.json`, which the page reads for the seasons
+table. One free transfer per week is the rule for now (see SCORING.md);
+extra transfers cost 5 points — enforced on the honour system until a
+backend exists, since the app is fully static.
+
 ## Project layout
 
 ```
 fetch_subnets.py   live data fetcher (Taoswap API; --via-sdk for direct chain)
+snapshot_season.py Monday snapshot: data/subnets.json -> data/seasons/YYYY-MM-DD.json
 data/subnets.json  cached live snapshot (regenerate with the fetcher)
+data/seasons/      weekly snapshots + index.json (season S1W1 started 2026-12-07)
 index.html         static frontend
-app.js             leaderboard renderer + weekly score
+app.js             leaderboard + draft + team view + seasons rendering
+game.js            pure draft/scoring logic (no DOM; unit-tested under Node)
 SCORING.md         scoring design (salary cap, weekly points, anti-gaming)
 ```
 
@@ -61,8 +91,14 @@ SCORING.md         scoring design (salary cap, weekly points, anti-gaming)
 
 - **Phase 1 (done):** live data pipeline, cached snapshot, leaderboard with
   weekly scores, scoring design.
-- **Phase 2 (next):** draft UI (pick 5 under the salary cap), weekly
-  seasons, team pages, AI commentary from Nineteen SN19, demo video, pitch.
+- **Phase 2 (done):** draft UI (pick 5 under the salary cap, cap enforced,
+  team saved in localStorage), team view with score contributions and
+  average rank, weekly seasons via Monday snapshots. Verified: 17/17 Node
+  unit tests on game.js + end-to-end draft flow in headless Chromium
+  (5 picks, cap enforced, team survives reload — see draft-phone.png).
+- **Phase 3 (next):** AI commentary from Nineteen SN19 (needs a free API
+  key — user sign-up at nineteen.ai, email only, no card), demo video,
+  pitch, HackQuest registration.
 
 ## Licence
 

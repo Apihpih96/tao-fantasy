@@ -18,7 +18,6 @@
   var byId = {};         // netuid -> subnet row
   var maxEmission = 0;
   var team = loadTeam(); // array of netuids
-  var showAllPicks = false;
   var filterText = "";
 
   function loadTeam() {
@@ -100,7 +99,7 @@
       return (s.name || "").toLowerCase().indexOf(q) !== -1 ||
         String(s.netuid) === q || ("#" + s.netuid) === q;
     });
-    var shown = showAllPicks ? list : list.slice(0, 30);
+    var shown = list; // all matching subnets — cheap value picks live far down the score list, so never paginate the draft
 
     var rows = shown.map(function (s) {
       var btn = pickButtonLabel(s);
@@ -124,11 +123,8 @@
         "Remove a pick (or clear the team) to get back under it.</p>" : "") +
       "<input id='draft-filter' type='search' placeholder='Filter by name or #netuid…' " +
         "value='" + escapeHtml(filterText) + "' autocomplete='off'>" +
-      "<div style='overflow-x:auto'><table><thead><tr><th>Subnet</th><th>Salary</th>" +
+      "<div style='overflow-x:auto'><table class='pick-table'><thead><tr><th>Subnet</th><th>Salary</th>" +
       "<th>Score</th><th></th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
-      (list.length > 30 && !showAllPicks
-        ? "<button class='btn btn-more' id='show-all'>Show all " + list.length + " subnets</button>"
-        : "") +
       "<p style='color:#6b7a90;font-size:.8rem;margin:10px 0 0'>Salary = dTAO price. " +
       "The #1 subnet costs more than the whole cap — nobody can afford it. " +
       "Value picks win leagues.</p>";
@@ -173,7 +169,7 @@
         "<div><span class='big'>" + fmt(salary, 4) + "</span><span class='lbl'>salary used</span></div>" +
       "</div>" +
       note +
-      "<div style='overflow-x:auto'><table><thead><tr><th>Subnet</th><th>Salary</th>" +
+      "<div style='overflow-x:auto'><table class='pick-table'><thead><tr><th>Subnet</th><th>Salary</th>" +
       "<th>Score</th><th></th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
       (G.isComplete(team)
         ? "<p style='color:#4ade80'>✅ Team complete — 5 picks, " + fmt(salary, 4) + " / " +
@@ -220,7 +216,6 @@
 
   document.addEventListener("click", function (ev) {
     var t = ev.target;
-    if (t.id === "show-all") { showAllPicks = true; renderDraft(); return; }
     if (t.id === "clear-team") {
       team = []; saveTeam(); renderAll();
       return;
