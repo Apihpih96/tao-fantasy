@@ -84,6 +84,60 @@
 
   function isComplete(team) { return team.length === TEAM_SIZE; }
 
+  // Keyless commentator: deterministic lines from the same live numbers that
+  // score the team. No API key ever ships in this static site (a Nineteen
+  // SN19 key in frontend code would be public), so Phase 3 commentary is
+  // generated locally; an SN19-backed voice can replace these lines later
+  // behind a backend without changing the UI. Returns an array of strings.
+  function commentary(team, byId, maxEmission) {
+    var rows = team.map(function (id) { return byId[id]; })
+      .filter(function (s) { return !!s; })
+      .map(function (s) {
+        return { s: s, score: weeklyScore(s, maxEmission), salary: salaryOf(s) };
+      });
+    if (!rows.length) return [];
+    var lines = [];
+    var salary = teamSalary(team, byId);
+    var star = rows.reduce(function (a, b) { return b.score > a.score ? b : a; });
+    var value = rows.reduce(function (a, b) {
+      return (b.salary > 0 && b.score / b.salary > a.score / a.salary) ? b : a;
+    });
+    var weakest = rows.reduce(function (a, b) { return b.score < a.score ? b : a; });
+
+    if (!isComplete(team)) {
+      lines.push(team.length + " pick" + (team.length === 1 ? "" : "s") +
+        " in, " + (TEAM_SIZE - team.length) + " to go — " +
+        (CAP_TAO - salary).toFixed(4) + " TAO of cap left to spend.");
+    } else {
+      var avg = rows.reduce(function (sum, r) { return sum + r.score; }, 0) / rows.length;
+      lines.push("Team locked at " + salary.toFixed(4) + " / " + CAP_TAO.toFixed(2) +
+        " TAO, averaging " + avg.toFixed(1) + " a subnet. " +
+        (avg >= 50 ? "That's a contender — the cap did not scare you."
+          : avg >= 35 ? "Solid, not scary. One cheap riser could change that."
+          : "Bold. Or asleep. The leaderboard will decide."));
+    }
+    lines.push("⭐ " + (star.s.name || ("#" + star.s.netuid)) + " carries this team at " +
+      star.score.toFixed(1) + " — emission is doing the heavy lifting.");
+    if (value.s.netuid !== star.s.netuid) {
+      lines.push("💎 Value pick: " + (value.s.name || ("#" + value.s.netuid)) +
+        " scores " + value.score.toFixed(1) + " for just " +
+        value.salary.toFixed(4) + " TAO. That's how caps get beaten.");
+    }
+    var momentum = weakest.s.price_change_7d;
+    if (momentum !== null && momentum !== undefined && momentum < 0) {
+      lines.push("⚠️ Watch " + (weakest.s.name || ("#" + weakest.s.netuid)) +
+        ": down " + Math.abs(momentum).toFixed(1) +
+        "% in 7 days and your lowest scorer at " + weakest.score.toFixed(1) +
+        ". One free transfer a week — use it or defend the pick.");
+    } else if (weakest.s.validators !== null && weakest.s.validators !== undefined &&
+               weakest.s.validators < 4) {
+      lines.push("⚠️ " + (weakest.s.name || ("#" + weakest.s.netuid)) +
+        " runs on only " + weakest.s.validators +
+        " validator(s). Fitness risk, whatever the score says.");
+    }
+    return lines;
+  }
+
   var api = {
     CAP_TAO: CAP_TAO,
     TEAM_SIZE: TEAM_SIZE,
@@ -96,7 +150,8 @@
     removePick: removePick,
     teamScore: teamScore,
     averageRank: averageRank,
-    isComplete: isComplete
+    isComplete: isComplete,
+    commentary: commentary
   };
 
   if (typeof module !== "undefined" && module.exports) {

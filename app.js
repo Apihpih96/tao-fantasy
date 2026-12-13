@@ -175,6 +175,10 @@
         ? "<p style='color:#4ade80'>✅ Team complete — 5 picks, " + fmt(salary, 4) + " / " +
             G.CAP_TAO.toFixed(2) + " TAO. Scores refresh weekly with new data.</p>"
         : "<p style='color:#fbbf24'>Pick " + (G.TEAM_SIZE - team.length) + " more to complete your team.</p>") +
+      "<div class='commentary'><p><b>🎙️ Commentator</b></p>" +
+      G.commentary(team, byId, maxEmission).map(function (line) {
+        return "<p>" + escapeHtml(line) + "</p>";
+      }).join("") + "</div>" +
       "<button class='btn btn-clear' id='clear-team'>Clear team</button>";
   }
 

@@ -5,9 +5,11 @@
 You draft 5 subnets under a salary cap. Your team scores every week on live
 on-chain numbers — emission growth, dTAO price movement and validator health.
 Top team at the end of the season takes the pot. Phase 2 added the draft and
-weekly seasons. AI commentary from Nineteen (subnet 19) is planned for
-Phase 3 — it needs a free Nineteen API key (email sign-up at nineteen.ai),
-which is still pending.
+weekly seasons. Phase 3 adds a keyless commentator under your team: it calls
+your picks from the same live numbers that score them, generated locally in
+the browser — no API key ever ships in this static site. A Nineteen (subnet
+19) voice could replace those lines later behind a backend, without changing
+the UI.
 
 Built for the **2026 Bittensor Global Hackathon** (HackQuest, Track 3: Build
 with Subnets). Deadline 12 Jan 2027.
@@ -96,9 +98,11 @@ SCORING.md         scoring design (salary cap, weekly points, anti-gaming)
   average rank, weekly seasons via Monday snapshots. Verified: 17/17 Node
   unit tests on game.js + end-to-end draft flow in headless Chromium
   (5 picks, cap enforced, team survives reload — see draft-phone.png).
-- **Phase 3 (next):** AI commentary from Nineteen SN19 (needs a free API
-  key — user sign-up at nineteen.ai, email only, no card), demo video,
-  pitch, HackQuest registration.
+- **Phase 3 (commentator done, rest next):** keyless local commentator under
+  the team view (star pick, value pick, weakest-link warning — deterministic
+  lines from the live scoring numbers, no key, nothing leaves the device).
+  Still next: demo video, pitch, HackQuest registration. An SN19-backed
+  voice remains an optional later upgrade behind a backend.
 
 ## Licence
 
