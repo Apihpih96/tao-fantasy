@@ -7,6 +7,14 @@
       "subnet_count": 134,
       "top_subnet": "lium.io #51",
       "file": "2026-12-07.json"
+    },
+    {
+      "date": "2026-12-14",
+      "season": "S1",
+      "week": 2,
+      "subnet_count": 138,
+      "top_subnet": "lium.io #51",
+      "file": "2026-12-14.json"
     }
   ]
 }
